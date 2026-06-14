@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Le Petit Atelier – Accès</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Quicksand:wght@400;600&display=swap" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primaryBlue: '#0055A4',   // French blue
+            primaryRed: '#EF4135',    // French red
+          },
+          fontFamily: {
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Quicksand', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Quicksand', system-ui, sans-serif;
+      background-color: #FFFFFF; /* white */
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+
+  <!-- HEADER -->
+  <header class="bg-primaryBlue text-white">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <!-- French flag icon -->
+        <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center overflow-hidden">
+          <div class="w-full h-full flex">
+            <div class="flex-1 h-full bg-[#0055A4]"></div> <!-- bleu -->
+            <div class="flex-1 h-full bg-white"></div>      <!-- blanc -->
+            <div class="flex-1 h-full bg-[#EF4135]"></div>  <!-- rouge -->
+          </div>
+        </div>
+        <div>
+          <h1 class="font-display text-xl">Le Petit Atelier</h1>
+          <p class="text-xs opacity-90">Hand Crafted French Lesson</p>
+        </div>
+      </div>
+
+      <!-- Logout button -->
+      <button id="logout-btn"
+              class="hidden text-xs bg-white text-primaryBlue px-3 py-1 rounded-full shadow-sm">
+        Se déconnecter
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <!-- LANDING / ROLE CHOICE -->
+    <section id="role-card" class="bg-white rounded-2xl shadow border border-primaryBlue/10 p-8 space-y-6 text-center">
+      <h2 class="font-display text-3xl text-primaryBlue">Bienvenue au Petit Atelier</h2>
+      <p class="text-sm md:text-base text-slate-700 max-w-xl mx-auto">
+        Choisis ton rôle pour entrer dans ton espace.
+      </p>
+
+      <div class="flex justify-center gap-6 mt-2">
+        <!-- Card Élève -->
+        <button id="landing-student"
+                class="w-36 h-36 rounded-2xl border border-primaryBlue/40 flex flex-col items-center justify-center gap-2 hover:border-primaryBlue hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-full bg-primaryBlue flex items-center justify-center text-white font-bold">
+            E
+          </div>
+          <span class="font-semibold text-sm text-primaryBlue">Élève</span>
+          <span class="text-[11px] text-slate-500">Accès élève</span>
+        </button>
+
+        <!-- Card Professeur -->
+        <button id="landing-teacher"
+                class="w-36 h-36 rounded-2xl border border-primaryBlue/40 flex flex-col items-center justify-center gap-2 hover:border-primaryBlue hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-full bg-primaryBlue flex items-center justify-center text-white font-bold">
+            P
+          </div>
+          <span class="font-semibold text-sm text-primaryBlue">Professeur</span>
+          <span class="text-[11px] text-slate-500">Espace professeur</span>
+        </button>
+      </div>
+
+      <!-- STUDENT LOGIN AREA -->
+      <div id="student-area" class="space-y-3 mt-6 hidden text-left max-w-xl mx-auto">
+        <p class="text-sm font-semibold">Accès élève</p>
+        <p class="text-xs text-slate-600">
+          Entre ton adresse e-mail et ton code élève. Ces informations sont données par le professeur.
+        </p>
+
+        <div class="flex flex-col md:flex-row flex-wrap gap-3 items-center text-sm">
+          <input id="student-email-input"
+                 type="email"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                 placeholder="Adresse e-mail de l’élève" />
+
+          <input id="student-code-input"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                 placeholder="Code élève (ex: marie-a1)" />
+
+          <button id="student-enter-btn"
+                  class="bg-primaryBlue text-white px-4 py-2 rounded-full text-sm">
+            Entrer
+          </button>
+        </div>
+
+        <p id="student-error" class="text-xs text-primaryRed font-semibold"></p>
+      </div>
+
+      <!-- TEACHER LOGIN AREA -->
+      <div id="teacher-area" class="space-y-3 mt-6 hidden text-left max-w-xl mx-auto">
+        <p class="text-sm font-semibold">Accès professeur</p>
+        <p class="text-xs text-slate-600">
+          Entre le mot de passe pour afficher la section professeur.
+        </p>
+
+        <div class="flex flex-wrap gap-3 items-center">
+          <div class="relative">
+            <input id="teacher-password-input"
+                   type="password"
+                   class="border border-primaryBlue/40 rounded-full px-10 py-2 text-sm"
+                   placeholder="Mot de passe professeur" />
+            <button type="button"
+                    id="teacher-toggle-password"
+                    class="absolute inset-y-0 right-2 text-xs text-slate-500">
+              👁
+            </button>
+          </div>
+          <button id="teacher-login-btn"
+                  class="bg-primaryBlue text-white px-4 py-2 rounded-full text-sm">
+            Se connecter
+          </button>
+        </div>
+
+        <p id="teacher-error" class="text-xs text-primaryRed font-semibold"></p>
+      </div>
+    </section>
+
+    <!-- STUDENT PAGES -->
+    <section id="student-pages" class="space-y-4">
+      <!-- Marie -->
+      <div id="student-page-marie" class="bg-white rounded-2xl shadow border border-primaryBlue/10 p-5 hidden">
+        <h2 class="font-display text-xl text-primaryBlue mb-1">Page de Marie</h2>
+        <p class="text-sm mb-3">
+          Bonjour Marie ! Voici tes leçons et exercices du moment.
+        </p>
+        <ul class="list-disc list-inside text-sm space-y-1">
+          <li>Leçon : Les sons "ch" et "sh"</li>
+          <li>Exercice : Choisir le bon son dans des mots simples</li>
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Documents</h3>
+        <ul class="student-doc-list list-disc list-inside text-sm space-y-1"
+            data-student-code="marie">
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Leçons à venir</h3>
+        <ul class="student-future-list list-disc list-inside text-sm space-y-1"
+            data-student-code="marie">
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Demander une leçon</h3>
+        <div class="space-y-2 text-sm" data-request-panel="marie">
+          <div class="flex flex-col md:flex-row gap-2">
+            <input type="date"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                   data-request-date="marie" />
+            <input type="time"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                   data-request-time="marie" />
+          </div>
+          <input type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm w-full"
+                 placeholder="Message pour le professeur (optionnel)"
+                 data-request-message="marie" />
+          <button class="bg-primaryBlue text-white px-4 py-2 rounded-full text-xs"
+                  data-request-button="marie">
+            Envoyer la demande
+          </button>
+          <p class="text-xs text-slate-600"
+             data-request-status="marie"></p>
+        </div>
+
+        <button class="finish-btn mt-3 bg-primaryBlue text-white text-sm px-4 py-2 rounded-full"
+                data-student-code="marie">
+          J’ai terminé la leçon
+        </button>
+        <p class="finish-status text-xs text-slate-600 mt-1" data-student-code="marie"></p>
+      </div>
+
+      <!-- Lucas -->
+      <div id="student-page-lucas" class="bg-white rounded-2xl shadow border border-primaryBlue/10 p-5 hidden">
+        <h2 class="font-display text-xl text-primaryBlue mb-1">Page de Lucas</h2>
+        <p class="text-sm mb-3">
+          Bonjour Lucas ! Voici tes activités personnalisées.
+        </p>
+        <ul class="list-disc list-inside text-sm space-y-1">
+          <li>Leçon : Les couleurs</li>
+          <li>Exercice : Associer les mots aux images</li>
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Documents</h3>
+        <ul class="student-doc-list list-disc list-inside text-sm space-y-1"
+            data-student-code="lucas">
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Leçons à venir</h3>
+        <ul class="student-future-list list-disc list-inside text-sm space-y-1"
+            data-student-code="lucas">
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Demander une leçon</h3>
+        <div class="space-y-2 text-sm" data-request-panel="lucas">
+          <div class="flex flex-col md:flex-row gap-2">
+            <input type="date"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                   data-request-date="lucas" />
+            <input type="time"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                   data-request-time="lucas" />
+          </div>
+          <input type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm w-full"
+                 placeholder="Message pour le professeur (optionnel)"
+                 data-request-message="lucas" />
+          <button class="bg-primaryBlue text-white px-4 py-2 rounded-full text-xs"
+                  data-request-button="lucas">
+            Envoyer la demande
+          </button>
+          <p class="text-xs text-slate-600"
+             data-request-status="lucas"></p>
+        </div>
+
+        <button class="finish-btn mt-3 bg-primaryBlue text-white text-sm px-4 py-2 rounded-full"
+                data-student-code="lucas">
+          J’ai terminé la leçon
+        </button>
+        <p class="finish-status text-xs text-slate-600 mt-1" data-student-code="lucas"></p>
+      </div>
+
+      <!-- Groupe A1 -->
+      <div id="student-page-groupe-a1" class="bg-white rounded-2xl shadow border border-primaryBlue/10 p-5 hidden">
+        <h2 class="font-display text-xl text-primaryBlue mb-1">Page du groupe A1</h2>
+        <p class="text-sm mb-3">
+          Espace pour toutes les activités du groupe A1.
+        </p>
+        <ul class="list-disc list-inside text-sm space-y-1">
+          <li>Leçon : Se présenter</li>
+          <li>Exercice : Dialogues simples en binôme</li>
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Documents</h3>
+        <ul class="student-doc-list list-disc list-inside text-sm space-y-1"
+            data-student-code="groupe-a1">
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Leçons à venir</h3>
+        <ul class="student-future-list list-disc list-inside text-sm space-y-1"
+            data-student-code="groupe-a1">
+        </ul>
+
+        <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Demander une leçon</h3>
+        <div class="space-y-2 text-sm" data-request-panel="groupe-a1">
+          <div class="flex flex-col md:flex-row gap-2">
+            <input type="date"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                   data-request-date="groupe-a1" />
+            <input type="time"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                   data-request-time="groupe-a1" />
+          </div>
+          <input type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm w-full"
+                 placeholder="Message pour le professeur (optionnel)"
+                 data-request-message="groupe-a1" />
+          <button class="bg-primaryBlue text-white px-4 py-2 rounded-full text-xs"
+                  data-request-button="groupe-a1">
+            Envoyer la demande
+          </button>
+          <p class="text-xs text-slate-600"
+             data-request-status="groupe-a1"></p>
+        </div>
+
+        <button class="finish-btn mt-3 bg-primaryBlue text-white text-sm px-4 py-2 rounded-full"
+                data-student-code="groupe-a1">
+          J’ai terminé la leçon
+        </button>
+        <p class="finish-status text-xs text-slate-600 mt-1" data-student-code="groupe-a1"></p>
+      </div>
+    </section>
+
+    <!-- TEACHER SECTION -->
+    <section id="teacher-section" class="bg-white rounded-2xl shadow border border-primaryBlue/10 p-5 space-y-4 hidden">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-2xl text-primaryBlue">Section professeur</h2>
+        <span class="text-xs px-3 py-1 rounded-full border border-primaryBlue/40">
+          Mot de passe : privé
+        </span>
+      </div>
+
+      <p class="text-sm">
+        Ici, vous pouvez ajouter des leçons (maquette), créer des élèves avec leur propre code,
+        ajouter des documents PDF par élève, planifier des leçons, voir et accepter/refuser les
+        demandes de leçon, et suivre les complétions. Tout est stocké uniquement dans ce navigateur.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- Créer une leçon -->
+        <div class="space-y-3">
+          <h3 class="font-semibold text-base">Créer une nouvelle leçon</h3>
+
+          <label class="text-xs font-semibold">Titre de la leçon</label>
+          <input type="text" class="w-full border border-primaryBlue/40 rounded-xl px-3 py-2 text-sm"
+                 placeholder='Ex: Les sons "ch" et "sh"' />
+
+          <label class="text-xs font-semibold">Niveau</label>
+          <select class="w-full border border-primaryBlue/40 rounded-xl px-3 py-2 text-sm">
+            <option>Débutant (A1–A2)</option>
+            <option>Intermédiaire (B1–B2)</option>
+            <option>Avancé (C1–C2)</option>
+          </select>
+
+          <label class="text-xs font-semibold">Contenu texte</label>
+          <textarea class="w-full border border-primaryBlue/40 rounded-xl px-3 py-2 text-sm" rows="4"
+                    placeholder="Texte de la leçon, exemples..."></textarea>
+
+          <button class="mt-2 bg-primaryBlue text-white text-sm px-4 py-2 rounded-full">
+            Enregistrer la leçon (maquette)
+          </button>
+        </div>
+
+        <!-- Assigner aux élèves -->
+        <div class="space-y-3">
+          <h3 class="font-semibold text-base">Assigner aux élèves</h3>
+          <p class="text-xs text-slate-600">
+            Choisissez un élève ou un groupe et notez ce qu’il doit faire.
+          </p>
+
+          <label class="text-xs font-semibold">Élève / Groupe</label>
+          <select class="w-full border border-primaryBlue/40 rounded-xl px-3 py-2 text-sm">
+            <option>Marie</option>
+            <option>Lucas</option>
+            <option>Groupe A1</option>
+          </select>
+
+          <label class="text-xs font-semibold">Consigne</label>
+          <textarea class="w-full border border-primaryBlue/40 rounded-xl px-3 py-2 text-sm" rows="3"
+                    placeholder="Ex: Faire l’exercice sur les sons ch/sh."></textarea>
+
+          <button class="mt-2 bg-primaryBlue text-white text-sm px-4 py-2 rounded-full">
+            Enregistrer l’assignation (maquette)
+          </button>
+        </div>
+      </div>
+
+      <!-- Ajouter / supprimer un élève -->
+      <div class="border-t border-primaryBlue/10 pt-4 mt-2 space-y-3">
+        <h3 class="font-semibold text-base">Ajouter un élève</h3>
+        <p class="text-xs text-slate-600">
+          Ajoutez un nouvel élève. Pour l’instant, sa page apparaît uniquement sur cet ordinateur.
+        </p>
+
+        <div class="flex flex-wrap gap-3 items-center text-sm">
+          <input id="new-student-name"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                 placeholder="Prénom ou nom de l’élève" />
+          <input id="new-student-email"
+                 type="email"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                 placeholder="E-mail de l’élève" />
+          <input id="new-student-code"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                 placeholder="Code élève (ex: marie-a1)" />
+          <button id="add-student-btn"
+                  class="bg-primaryBlue text-white px-4 py-2 rounded-full text-sm">
+            Ajouter l’élève
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-3 items-center text-sm mt-2">
+          <input id="remove-student-code"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                 placeholder="Code élève à supprimer (ex: marie-a1)" />
+          <button id="remove-student-btn"
+                  class="bg-primaryRed text-white px-4 py-2 rounded-full text-sm">
+            Supprimer l’élève
+          </button>
+        </div>
+
+        <p id="new-student-error" class="text-xs text-primaryRed font-semibold"></p>
+        <p id="new-student-success" class="text-xs text-primaryBlue font-semibold"></p>
+      </div>
+
+      <!-- Documents par élève -->
+      <div class="border-t border-primaryBlue/10 pt-4 mt-2 space-y-3">
+        <h3 class="font-semibold text-base">Documents par élève</h3>
+        <p class="text-xs text-slate-600">
+          Ajoutez un document PDF pour un élève ou un groupe. Indiquez un titre lisible et un lien
+          (par ex. <code>/pdfs/lecon1.pdf</code>).
+        </p>
+
+        <div class="flex flex-wrap gap-3 items-center text-sm">
+          <input id="doc-student-code"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                 placeholder="Code élève (ex: marie-a1, marie, lucas)" />
+          <input id="doc-title"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                 placeholder="Titre du document (ex: Fiche de lecture)" />
+          <input id="doc-url"
+                 type="text"
+                 class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                 placeholder="Lien du PDF (ex: /pdfs/fiche-lecture.pdf)" />
+          <button id="add-doc-btn"
+                  class="bg-primaryBlue text-white px-4 py-2 rounded-full text-sm">
+            Ajouter le document
+          </button>
+        </div>
+
+        <p id="doc-error" class="text-xs text-primaryRed font-semibold"></p>
+        <p id="doc-success" class="text-xs text-primaryBlue font-semibold"></p>
+      </div>
+
+      <!-- Planifier une leçon -->
+      <div class="border-t border-primaryBlue/10 pt-4 mt-2 space-y-3">
+        <h3 class="font-semibold text-base">Planifier une leçon (maquette)</h3>
+        <p class="text-xs text-slate-600">
+          Planifiez une leçon pour un élève ou un groupe. La leçon apparaîtra dans “Leçons à venir”
+          sur sa page.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-3 text-sm">
+          <div class="space-y-2">
+            <label class="text-xs font-semibold">Code élève</label>
+            <input id="future-student-code"
+                   type="text"
+                   class="w-full border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                   placeholder="Code élève (ex: marie-a1, marie, lucas)" />
+
+            <label class="text-xs font-semibold">Titre de la leçon</label>
+            <input id="future-lesson-title"
+                   type="text"
+                   class="w-full border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                   placeholder="Ex: Leçon sur les couleurs" />
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-semibold">Date</label>
+            <input id="future-lesson-date"
+                   type="date"
+                   class="w-full border border-primaryBlue/40 rounded-full px-3 py-2 text-sm" />
+
+            <label class="text-xs font-semibold">Heure</label>
+            <input id="future-lesson-time"
+                   type="time"
+                   class="w-full border border-primaryBlue/40 rounded-full px-3 py-2 text-sm" />
+
+            <label class="text-xs font-semibold">Note (optionnel)</label>
+            <input id="future-lesson-note"
+                   type="text"
+                   class="w-full border border-primaryBlue/40 rounded-full px-3 py-2 text-sm"
+                   placeholder="Ex: Sur Zoom, apporter le cahier." />
+          </div>
+        </div>
+
+        <button id="add-future-lesson-btn"
+                class="bg-primaryBlue text-white px-4 py-2 rounded-full text-sm mt-2">
+          Planifier la leçon
+        </button>
+
+        <p id="future-lesson-error" class="text-xs text-primaryRed font-semibold"></p>
+        <p id="future-lesson-success" class="text-xs text-primaryBlue font-semibold"></p>
+      </div>
+
+      <!-- Leçons à venir (vue professeur) -->
+      <div class="border-t border-primaryBlue/10 pt-4 mt-2 space-y-3">
+        <h3 class="font-semibold text-base">Leçons à venir (tous les élèves)</h3>
+        <p class="text-xs text-slate-600">
+          Vue d’ensemble de toutes les leçons planifiées, regroupées par élève ou groupe.
+        </p>
+        <div id="teacher-upcoming-lessons" class="space-y-2 text-xs">
+        </div>
+      </div>
+
+      <!-- Demandes de leçon -->
+      <div class="border-t border-primaryBlue/10 pt-4 mt-2 space-y-3">
+        <h3 class="font-semibold text-base">Demandes de leçon des élèves</h3>
+        <p class="text-xs text-slate-600">
+          Les demandes envoyées depuis les pages élèves apparaissent ici. Vous pouvez les accepter
+          (elles deviennent des leçons à venir) ou les refuser. Données locales à cet appareil.
+        </p>
+        <div id="lesson-requests-list" class="space-y-3 text-xs">
+        </div>
+      </div>
+
+      <!-- Suivi des élèves -->
+      <div class="border-t border-primaryBlue/10 pt-4 mt-2 space-y-3">
+        <h3 class="font-semibold text-base">Suivi des élèves (UI maquette)</h3>
+        <p class="text-xs text-slate-600">
+          Liste des élèves qui ont cliqué sur “J’ai terminé la leçon” et l’heure correspondante.
+          Ces données sont stockées uniquement dans ce navigateur.
+        </p>
+        <table class="w-full text-xs border border-primaryBlue/20 rounded-lg overflow-hidden">
+          <thead class="bg-primaryBlue/5">
+            <tr>
+              <th class="text-left px-3 py-2 border-b border-primaryBlue/20">Élève</th>
+              <th class="text-left px-3 py-2 border-b border-primaryBlue/20">Code</th>
+              <th class="text-left px-3 py-2 border-b border-primaryBlue/20">Dernière complétion</th>
+            </tr>
+          </thead>
+          <tbody id="completion-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Landing role buttons ---
+    const landingStudent = document.getElementById('landing-student');
+    const landingTeacher = document.getElementById('landing-teacher');
+    const studentArea = document.getElementById('student-area');
+    const teacherArea = document.getElementById('teacher-area');
+
+    if (landingStudent) {
+      landingStudent.addEventListener('click', () => {
+        studentArea.classList.remove('hidden');
+        teacherArea.classList.add('hidden');
+      });
+    }
+
+    if (landingTeacher) {
+      landingTeacher.addEventListener('click', () => {
+        teacherArea.classList.remove('hidden');
+        studentArea.classList.add('hidden');
+      });
+    }
+
+    // --- State ---
+    let extraStudents = JSON.parse(localStorage.getItem('atelierStudents') || '[]');
+    let studentDocuments = JSON.parse(localStorage.getItem('atelierDocuments') || '{}');
+    let studentFutureLessons = JSON.parse(localStorage.getItem('atelierFutureLessons') || '{}');
+    let completionLog = JSON.parse(localStorage.getItem('atelierCompletion') || '{}');
+    let studentLessonRequests = JSON.parse(localStorage.getItem('atelierLessonRequests') || '[]');
+
+    // --- Student login and pages ---
+    const studentEmailInput = document.getElementById('student-email-input');
+    const studentCodeInput = document.getElementById('student-code-input');
+    const studentEnterBtn = document.getElementById('student-enter-btn');
+    const studentError = document.getElementById('student-error');
+
+    const studentPages = {
+      'marie': document.getElementById('student-page-marie'),
+      'lucas': document.getElementById('student-page-lucas'),
+      'groupe-a1': document.getElementById('student-page-groupe-a1')
+    };
+
+    function hideAllStudentPages() {
+      Object.values(studentPages).forEach(el => el && el.classList.add('hidden'));
+      document.querySelectorAll('[data-type="dynamic-student-page"]').forEach(el => {
+        el.classList.add('hidden');
+      });
+    }
+
+    const studentPagesSection = document.getElementById('student-pages');
+    const teacherSection = document.getElementById('teacher-section');
+    const roleCard = document.getElementById('role-card');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    function showDynamicStudentPage(student) {
+      let page = document.getElementById('student-page-' + student.code);
+      hideAllStudentPages();
+
+      if (!page) {
+        page = document.createElement('div');
+        page.id = 'student-page-' + student.code;
+        page.setAttribute('data-type', 'dynamic-student-page');
+        page.className = 'bg-white rounded-2xl shadow border border-primaryBlue/10 p-5';
+        page.innerHTML = `
+          <h2 class="font-display text-xl text-primaryBlue mb-1">Page de ${student.name}</h2>
+          <p class="text-sm mb-3">
+            Bonjour ${student.name} ! Ton espace personnalisé sera rempli par ton professeur.
+          </p>
+          <p class="text-xs text-slate-600">
+            (Pour l’instant, cette page est générée dans le navigateur de manière locale.)
+          </p>
+
+          <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Documents</h3>
+          <ul class="student-doc-list list-disc list-inside text-sm space-y-1"
+              data-student-code="${student.code}">
+          </ul>
+
+          <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Leçons à venir</h3>
+          <ul class="student-future-list list-disc list-inside text-sm space-y-1"
+              data-student-code="${student.code}">
+          </ul>
+
+          <h3 class="mt-4 font-semibold text-sm text-primaryBlue">Demander une leçon</h3>
+          <div class="space-y-2 text-sm" data-request-panel="${student.code}">
+            <div class="flex flex-col md:flex-row gap-2">
+              <input type="date"
+                     class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                     data-request-date="${student.code}" />
+              <input type="time"
+                     class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm flex-1"
+                     data-request-time="${student.code}" />
+            </div>
+            <input type="text"
+                   class="border border-primaryBlue/40 rounded-full px-3 py-2 text-sm w-full"
+                   placeholder="Message pour le professeur (optionnel)"
+                   data-request-message="${student.code}" />
+            <button class="bg-primaryBlue text-white px-4 py-2 rounded-full text-xs"
+                    data-request-button="${student.code}">
+              Envoyer la demande
+            </button>
+            <p class="text-xs text-slate-600"
+               data-request-status="${student.code}"></p>
+          </div>
+
+          <button class="finish-btn mt-3 bg-primaryBlue text-white text-sm px-4 py-2 rounded-full"
+                  data-student-code="${student.code}">
+            J’ai terminé la leçon
+          </button>
+          <p class="finish-status text-xs text-slate-600 mt-1" data-student-code="${student.code}"></p>
+        `;
+        studentPagesSection.appendChild(page);
+      }
+
+      page.classList.remove('hidden');
+      bindFinishButtons();
+      bindLessonRequestButtons();
+      renderFinishStatus();
+      renderDocumentsForAllStudents();
+      renderFutureLessonsForAllStudents();
+    }
+
+    function showLandingAndHideAll() {
+      roleCard.classList.remove('hidden');
+      hideAllStudentPages();
+      teacherSection.classList.add('hidden');
+      studentArea.classList.add('hidden');
+      teacherArea.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+    }
+
+    studentEnterBtn.addEventListener('click', () => {
+      const email = studentEmailInput.value.trim().toLowerCase();
+      const code = studentCodeInput.value.trim().toLowerCase();
+
+      hideAllStudentPages();
+      studentError.textContent = '';
+
+      if (!email || !code) {
+        studentError.textContent = 'Entre ton e-mail et ton code élève.';
+        return;
+      }
+
+      // Built-in students (only if no extra students have been defined)
+      if (!extraStudents.length && studentPages[code]) {
+        studentPages[code].classList.remove('hidden');
+
+        teacherSection.classList.add('hidden');
+
+        roleCard.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+
+        renderFinishStatus();
+        renderDocumentsForAllStudents();
+        renderFutureLessonsForAllStudents();
+        bindLessonRequestButtons();
+        return;
+      }
+
+      const student = extraStudents.find(
+        s => s.email === email && s.code === code
+      );
+
+      if (!student) {
+        studentError.textContent = 'E-mail ou code incorrect. Vérifie avec le professeur.';
+        return;
+      }
+
+      showDynamicStudentPage(student);
+      teacherSection.classList.add('hidden');
+      roleCard.classList.add('hidden');
+      logoutBtn.classList.remove('hidden');
+    });
+
+    // Logout button
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        showLandingAndHideAll();
+        studentEmailInput.value = '';
+        studentCodeInput.value = '';
+        const teacherPasswordInput = document.getElementById('teacher-password-input');
+        if (teacherPasswordInput) teacherPasswordInput.value = '';
+        studentError.textContent = '';
+        const teacherError = document.getElementById('teacher-error');
+        if (teacherError) teacherError.textContent = '';
+      });
+    }
+
+    // --- Dynamic students (teacher side) ---
+    const newStudentNameInput = document.getElementById('new-student-name');
+    const newStudentEmailInput = document.getElementById('new-student-email');
+       const newStudentCodeInput = document.getElementById('new-student-code');
+    const addStudentBtn = document.getElementById('add-student-btn');
+    const newStudentError = document.getElementById('new-student-error');
+    const newStudentSuccess = document.getElementById('new-student-success');
+    const removeStudentCodeInput = document.getElementById('remove-student-code');
+    const removeStudentBtn = document.getElementById('remove-student-btn');
+
+    if (addStudentBtn) {
+      addStudentBtn.addEventListener('click', () => {
+        newStudentError.textContent = '';
+        newStudentSuccess.textContent = '';
+
+        const name = newStudentNameInput.value.trim();
+        const email = newStudentEmailInput.value.trim().toLowerCase();
+        const code = newStudentCodeInput.value.trim().toLowerCase();
+
+        if (!name || !email || !code) {
+          newStudentError.textContent = 'Nom, e-mail et code sont obligatoires.';
+          return;
+        }
+
+        if (extraStudents.some(s => s.email === email)) {
+          newStudentError.textContent = 'Un élève avec cet e-mail existe déjà.';
+          return;
+        }
+
+        if (studentPages[code] || extraStudents.some(s => s.code === code)) {
+          newStudentError.textContent = 'Ce code existe déjà. Choisissez un autre code.';
+          return;
+        }
+
+        const student = { name, email, code };
+        extraStudents.push(student);
+        localStorage.setItem('atelierStudents', JSON.stringify(extraStudents));
+
+        newStudentNameInput.value = '';
+        newStudentEmailInput.value = '';
+        newStudentCodeInput.value = '';
+        newStudentSuccess.textContent = `Élève ${name} ajouté avec l’e-mail "${email}" et le code "${code}".`;
+      });
+    }
+
+    if (removeStudentBtn) {
+      removeStudentBtn.addEventListener('click', () => {
+        newStudentError.textContent = '';
+        newStudentSuccess.textContent = '';
+
+        const code = removeStudentCodeInput.value.trim().toLowerCase();
+        if (!code) {
+          newStudentError.textContent = 'Indiquez le code de l’élève à supprimer.';
+          return;
+        }
+
+        const beforeLen = extraStudents.length;
+        extraStudents = extraStudents.filter(s => s.code !== code);
+        if (extraStudents.length === beforeLen) {
+          newStudentError.textContent = 'Aucun élève avec ce code.';
+          return;
+        }
+
+        localStorage.setItem('atelierStudents', JSON.stringify(extraStudents));
+
+        const page = document.getElementById('student-page-' + code);
+        if (page) page.remove();
+
+        delete completionLog[code];
+        localStorage.setItem('atelierCompletion', JSON.stringify(completionLog));
+        renderCompletionTable();
+
+        removeStudentCodeInput.value = '';
+        newStudentSuccess.textContent = `Élève avec le code "${code}" supprimé sur cet appareil.`;
+      });
+    }
+
+    // --- Documents per student ---
+    const docStudentCodeInput = document.getElementById('doc-student-code');
+    const docTitleInput = document.getElementById('doc-title');
+    const docUrlInput = document.getElementById('doc-url');
+    const addDocBtn = document.getElementById('add-doc-btn');
+    const docError = document.getElementById('doc-error');
+    const docSuccess = document.getElementById('doc-success');
+
+    function renderDocumentsForAllStudents() {
+      const docLists = document.querySelectorAll('.student-doc-list');
+      docLists.forEach(list => {
+        const code = list.getAttribute('data-student-code');
+        const docs = studentDocuments[code] || [];
+        list.innerHTML = '';
+        docs.forEach(doc => {
+          const li = document.createElement('li');
+          li.innerHTML = `<a href="${doc.url}" target="_blank" class="text-primaryBlue underline">${doc.title}</a>`;
+          list.appendChild(li);
+        });
+      });
+    }
+
+    if (addDocBtn) {
+      addDocBtn.addEventListener('click', () => {
+        docError.textContent = '';
+        docSuccess.textContent = '';
+
+        const code = (docStudentCodeInput.value || '').trim().toLowerCase();
+        const title = (docTitleInput.value || '').trim();
+        const url = (docUrlInput.value || '').trim();
+
+        if (!code || !title || !url) {
+          docError.textContent = 'Code élève, titre et lien sont obligatoires.';
+          return;
+        }
+
+        if (!studentDocuments[code]) {
+          studentDocuments[code] = [];
+        }
+
+        studentDocuments[code].push({ title, url });
+        localStorage.setItem('atelierDocuments', JSON.stringify(studentDocuments));
+
+        docStudentCodeInput.value = '';
+        docTitleInput.value = '';
+        docUrlInput.value = '';
+        docSuccess.textContent = 'Document ajouté pour le code : ' + code;
+
+        renderDocumentsForAllStudents();
+      });
+    }
+
+    // --- Future lessons per student ---
+    const futureStudentCodeInput = document.getElementById('future-student-code');
+    const futureLessonTitleInput = document.getElementById('future-lesson-title');
+    const futureLessonDateInput = document.getElementById('future-lesson-date');
+    const futureLessonTimeInput = document.getElementById('future-lesson-time');
+    const futureLessonNoteInput = document.getElementById('future-lesson-note');
+    const addFutureLessonBtn = document.getElementById('add-future-lesson-btn');
+    const futureLessonError = document.getElementById('future-lesson-error');
+    const futureLessonSuccess = document.getElementById('future-lesson-success');
+
+    function renderFutureLessonsForAllStudents() {
+      const futureLists = document.querySelectorAll('.student-future-list');
+      futureLists.forEach(list => {
+        const code = list.getAttribute('data-student-code');
+        const lessons = studentFutureLessons[code] || [];
+        list.innerHTML = '';
+
+        lessons.forEach(lesson => {
+          const li = document.createElement('li');
+          const datePart = lesson.date || 'date non précisée';
+          const timePart = lesson.time || 'heure non précisée';
+          const when = ` (${datePart} ${timePart})`;
+          const note = lesson.note ? ` – ${lesson.note}` : '';
+          li.textContent = `${lesson.title}${when}${note}`;
+          list.appendChild(li);
+        });
+      });
+    }
+
+    if (addFutureLessonBtn) {
+      addFutureLessonBtn.addEventListener('click', () => {
+        futureLessonError.textContent = '';
+        futureLessonSuccess.textContent = '';
+
+        const code = (futureStudentCodeInput.value || '').trim().toLowerCase();
+        const title = (futureLessonTitleInput.value || '').trim();
+        const date = (futureLessonDateInput.value || '').trim();
+        const time = (futureLessonTimeInput.value || '').trim();
+        const note = (futureLessonNoteInput.value || '').trim();
+
+        if (!code || !title) {
+          futureLessonError.textContent = 'Code élève et titre de la leçon sont obligatoires.';
+          return;
+        }
+
+        if (!studentFutureLessons[code]) {
+          studentFutureLessons[code] = [];
+        }
+
+        studentFutureLessons[code].push({ title, date, time, note });
+        localStorage.setItem('atelierFutureLessons', JSON.stringify(studentFutureLessons));
+
+        futureStudentCodeInput.value = '';
+        futureLessonTitleInput.value = '';
+        futureLessonDateInput.value = '';
+        futureLessonTimeInput.value = '';
+        futureLessonNoteInput.value = '';
+
+        futureLessonSuccess.textContent = 'Leçon planifiée pour le code : ' + code;
+
+        renderFutureLessonsForAllStudents();
+        renderTeacherUpcomingLessons();
+      });
+    }
+
+    // --- Lesson requests (student -> teacher) + teacher upcoming ---
+    const lessonRequestsList = document.getElementById('lesson-requests-list');
+    const teacherUpcomingLessons = document.getElementById('teacher-upcoming-lessons');
+
+    function bindLessonRequestButtons() {
+      const buttons = document.querySelectorAll('[data-request-button]');
+      buttons.forEach(btn => {
+        if (btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
+
+        const code = btn.getAttribute('data-request-button');
+        btn.addEventListener('click', () => {
+          const dateInput = document.querySelector(`[data-request-date="${code}"]`);
+          const timeInput = document.querySelector(`[data-request-time="${code}"]`);
+          const msgInput  = document.querySelector(`[data-request-message="${code}"]`);
+          const statusP   = document.querySelector(`[data-request-status="${code}"]`);
+
+          const date = dateInput ? (dateInput.value || '').trim() : '';
+          const time = timeInput ? (timeInput.value || '').trim() : '';
+          const message = msgInput ? (msgInput.value || '').trim() : '';
+
+          if (!date && !time && !message) {
+            if (statusP) statusP.textContent = 'Merci d’indiquer au moins une date, une heure ou un message.';
+            return;
+          }
+
+          let name = '';
+          if (code === 'marie') name = 'Marie';
+          else if (code === 'lucas') name = 'Lucas';
+          else if (code === 'groupe-a1') name = 'Groupe A1';
+          else {
+            const dynamic = extraStudents.find(s => s.code === code);
+            if (dynamic) name = dynamic.name;
+          }
+
+          const createdAt = new Date().toISOString();
+
+          studentLessonRequests.push({
+            code,
+            name,
+            date,
+            time,
+            message,
+            status: 'pending',
+            createdAt
+          });
+
+          localStorage.setItem('atelierLessonRequests', JSON.stringify(studentLessonRequests));
+
+          if (statusP) statusP.textContent = 'Demande envoyée au professeur (sur cet appareil).';
+
+          if (dateInput) dateInput.value = '';
+          if (timeInput) timeInput.value = '';
+          if (msgInput) msgInput.value = '';
+
+          renderLessonRequests();
+        });
+      });
+    }
+
+    function renderTeacherUpcomingLessons() {
+      if (!teacherUpcomingLessons) return;
+
+      teacherUpcomingLessons.innerHTML = '';
+
+      const codes = Object.keys(studentFutureLessons);
+      if (!codes.length) {
+        const p = document.createElement('p');
+        p.className = 'text-xs text-slate-500';
+        p.textContent = 'Aucune leçon planifiée pour le moment.';
+        teacherUpcomingLessons.appendChild(p);
+        return;
+      }
+
+      codes.forEach(code => {
+        const lessons = studentFutureLessons[code] || [];
+        if (!lessons.length) return;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'border border-primaryBlue/10 rounded-xl p-2';
+
+        let name = '';
+        if (code === 'marie') name = 'Marie';
+        else if (code === 'lucas') name = 'Lucas';
+        else if (code === 'groupe-a1') name = 'Groupe A1';
+        else {
+          const dynamic = extraStudents.find(s => s.code === code);
+          if (dynamic) name = dynamic.name;
+        }
+
+        const title = document.createElement('p');
+        title.className = 'font-semibold text-[13px]';
+        title.textContent = name ? `${name} — code : ${code}` : `Code : ${code}`;
+        wrapper.appendChild(title);
+
+        const ul = document.createElement('ul');
+        ul.className = 'list-disc list-inside space-y-1 mt-1';
+
+        lessons.forEach(lesson => {
+          const li = document.createElement('li');
+          const datePart = lesson.date || 'date non précisée';
+          const timePart = lesson.time || 'heure non précisée';
+          const when = ` (${datePart} ${timePart})`;
+          const note = lesson.note ? ` – ${lesson.note}` : '';
+          li.textContent = `${lesson.title}${when}${note}`;
+          ul.appendChild(li);
+        });
+
+        wrapper.appendChild(ul);
+        teacherUpcomingLessons.appendChild(wrapper);
+      });
+    }
+
+    function renderLessonRequests() {
+      if (!lessonRequestsList) return;
+      lessonRequestsList.innerHTML = '';
+
+      if (!studentLessonRequests.length) {
+        const p = document.createElement('p');
+        p.className = 'text-xs text-slate-500';
+        p.textContent = 'Aucune demande pour le moment.';
+        lessonRequestsList.appendChild(p);
+        return;
+      }
+
+      studentLessonRequests.forEach((req, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'border border-primaryBlue/10 rounded-xl p-3 flex flex-col gap-2';
+
+        const title = document.createElement('p');
+        title.className = 'font-semibold';
+        const displayName = req.name || '(élève)';
+        title.textContent = `${displayName} – code : ${req.code}`;
+        wrapper.appendChild(title);
+
+        const info = document.createElement('p');
+        info.className = 'text-xs text-slate-600';
+        const datePart = req.date || 'date non précisée';
+        const timePart = req.time || 'heure non précisée';
+        const msgPart = req.message ? `Message : "${req.message}"` : 'Aucun message.';
+        info.textContent = `Souhaite une leçon le ${datePart} à ${timePart}. ${msgPart}`;
+        wrapper.appendChild(info);
+
+        const statusLine = document.createElement('p');
+        statusLine.className = 'text-[11px]';
+        if (req.status === 'pending') {
+          statusLine.textContent = 'Statut : en attente';
+          statusLine.classList.add('text-primaryBlue');
+        } else if (req.status === 'accepted') {
+          statusLine.textContent = 'Statut : acceptée (ajoutée aux leçons à venir)';
+          statusLine.classList.add('text-primaryBlue');
+        } else if (req.status === 'rejected') {
+          statusLine.textContent = 'Statut : refusée';
+          statusLine.classList.add('text-primaryRed');
+        }
+        wrapper.appendChild(statusLine);
+
+        if (req.status === 'pending') {
+          const btnRow = document.createElement('div');
+          btnRow.className = 'flex flex-wrap gap-2 text-xs';
+
+          const acceptBtn = document.createElement('button');
+          acceptBtn.textContent = 'Accepter';
+          acceptBtn.className = 'px-3 py-1 rounded-full bg-primaryBlue text-white';
+          acceptBtn.addEventListener('click', () => {
+            if (!studentFutureLessons[req.code]) {
+              studentFutureLessons[req.code] = [];
+            }
+            const title = req.message && req.message.length <= 40
+              ? `Leçon demandée : ${req.message}`
+              : 'Leçon planifiée (demande acceptée)';
+
+            studentFutureLessons[req.code].push({
+              title,
+              date: req.date,
+              time: req.time,
+              note: req.message
+            });
+            localStorage.setItem('atelierFutureLessons', JSON.stringify(studentFutureLessons));
+            renderFutureLessonsForAllStudents();
+            renderTeacherUpcomingLessons();
+
+            studentLessonRequests[index].status = 'accepted';
+            localStorage.setItem('atelierLessonRequests', JSON.stringify(studentLessonRequests));
+            renderLessonRequests();
+          });
+          btnRow.appendChild(acceptBtn);
+
+          const rejectBtn = document.createElement('button');
+          rejectBtn.textContent = 'Refuser';
+          rejectBtn.className = 'px-3 py-1 rounded-full bg-primaryRed text-white';
+          rejectBtn.addEventListener('click', () => {
+            studentLessonRequests[index].status = 'rejected';
+            localStorage.setItem('atelierLessonRequests', JSON.stringify(studentLessonRequests));
+            renderLessonRequests();
+          });
+          btnRow.appendChild(rejectBtn);
+
+          wrapper.appendChild(btnRow);
+        }
+
+        lessonRequestsList.appendChild(wrapper);
+      });
+    }
+
+    // --- Teacher login + password toggle ---
+    const TEACHER_PASSWORD = 'petit.atelier_jr';
+    const teacherPasswordInput = document.getElementById('teacher-password-input');
+    const teacherTogglePassword = document.getElementById('teacher-toggle-password');
+    const teacherLoginBtn = document.getElementById('teacher-login-btn');
+    const teacherError = document.getElementById('teacher-error');
+
+    if (teacherTogglePassword) {
+      teacherTogglePassword.addEventListener('click', () => {
+        if (teacherPasswordInput.type === 'password') {
+          teacherPasswordInput.type = 'text';
+          teacherTogglePassword.textContent = '🙈';
+        } else {
+          teacherPasswordInput.type = 'password';
+          teacherTogglePassword.textContent = '👁';
+        }
+      });
+    }
+
+    teacherLoginBtn.addEventListener('click', () => {
+      const entered = teacherPasswordInput.value;
+      teacherError.textContent = '';
+
+      if (entered === TEACHER_PASSWORD) {
+        teacherSection.classList.remove('hidden');
+        hideAllStudentPages();
+        roleCard.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        teacherSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        teacherError.textContent = 'Mot de passe incorrect.';
+      }
+    });
+
+    // --- Completion tracking ---
+    const completionTableBody = document.getElementById('completion-table-body');
+
+    function formatDate(d) {
+      return d.toLocaleString('fr-FR', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function renderFinishStatus() {
+      const finishStatusEls = document.querySelectorAll('.finish-status');
+      finishStatusEls.forEach(p => {
+        const code = p.getAttribute('data-student-code');
+        const info = completionLog[code];
+        if (info) {
+          p.textContent = 'Dernière complétion : ' + info.time;
+        } else {
+          p.textContent = '';
+        }
+      });
+    }
+
+    function renderCompletionTable() {
+      if (!completionTableBody) return;
+      completionTableBody.innerHTML = '';
+
+      Object.keys(completionLog).forEach(code => {
+        const info = completionLog[code];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-3 py-2 border-b border-primaryBlue/10">${info.name || ''}</td>
+          <td class="px-3 py-2 border-b border-primaryBlue/10">${code}</td>
+          <td class="px-3 py-2 border-b border-primaryBlue/10">${info.time}</td>
+        `;
+        completionTableBody.appendChild(tr);
+      });
+    }
+
+    function bindFinishButtons() {
+      const finishButtons = document.querySelectorAll('.finish-btn');
+      finishButtons.forEach(btn => {
+        if (btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
+
+        btn.addEventListener('click', () => {
+          const code = btn.getAttribute('data-student-code');
+          if (!code) return;
+
+          let name = '';
+          if (code === 'marie') name = 'Marie';
+          else if (code === 'lucas') name = 'Lucas';
+          else if (code === 'groupe-a1') name = 'Groupe A1';
+          else {
+            const dynamic = extraStudents.find(s => s.code === code);
+            if (dynamic) name = dynamic.name;
+          }
+
+          const now = new Date();
+          const timeStr = formatDate(now);
+
+          completionLog[code] = { name, time: timeStr };
+          localStorage.setItem('atelierCompletion', JSON.stringify(completionLog));
+
+          renderFinishStatus();
+          renderCompletionTable();
+          alert('Bravo, la complétion a été enregistrée sur cet appareil.');
+        });
+      });
+    }
+
+    // Initial bindings and renders
+    bindFinishButtons();
+    bindLessonRequestButtons();
+    renderFinishStatus();
+    renderCompletionTable();
+    renderDocumentsForAllStudents();
+    renderFutureLessonsForAllStudents();
+    renderLessonRequests();
+    renderTeacherUpcomingLessons();
+  </script>
+</body>
+</html>

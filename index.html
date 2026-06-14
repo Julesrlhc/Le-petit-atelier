@@ -11,13 +11,18 @@
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Firebase SDKs (App + Analytics + Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-analytics-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            primaryBlue: '#0055A4',   // French blue
-            primaryRed: '#EF4135',    // French red
+            primaryBlue: '#0055A4',
+            primaryRed: '#EF4135',
           },
           fontFamily: {
             display: ['Poppins', 'system-ui', 'sans-serif'],
@@ -31,7 +36,7 @@
   <style>
     body {
       font-family: 'Quicksand', system-ui, sans-serif;
-      background-color: #FFFFFF; /* white */
+      background-color: #FFFFFF;
     }
   </style>
 </head>
@@ -44,9 +49,9 @@
         <!-- French flag icon -->
         <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center overflow-hidden">
           <div class="w-full h-full flex">
-            <div class="flex-1 h-full bg-[#0055A4]"></div> <!-- bleu -->
-            <div class="flex-1 h-full bg-white"></div>      <!-- blanc -->
-            <div class="flex-1 h-full bg-[#EF4135]"></div>  <!-- rouge -->
+            <div class="flex-1 h-full bg-[#0055A4]"></div>
+            <div class="flex-1 h-full bg-white"></div>
+            <div class="flex-1 h-full bg-[#EF4135]"></div>
           </div>
         </div>
         <div>
@@ -55,7 +60,6 @@
         </div>
       </div>
 
-      <!-- Logout button -->
       <button id="logout-btn"
               class="hidden text-xs bg-white text-primaryBlue px-3 py-1 rounded-full shadow-sm">
         Se déconnecter
@@ -532,7 +536,27 @@
     </section>
   </main>
 
+  <!-- Firebase init -->
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbIXqgis4aDi9mZpfp5ueac8eMLcXcy8Q",
+      authDomain: "le-petit-atelier-jr.firebaseapp.com",
+      projectId: "le-petit-atelier-jr",
+      storageBucket: "le-petit-atelier-jr.firebasestorage.app",
+      messagingSenderId: "723966996738",
+      appId: "1:723966996738:web:dfb52ea14e607785cf521b",
+      measurementId: "G-3G6BJEF3EY"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const analytics = firebase.analytics();
+    const db = firebase.firestore();
+  </script>
+
+  <!-- Your existing app logic -->
+  <script>
+    console.log("Firebase app name:", app.name);
+
     // --- Landing role buttons ---
     const landingStudent = document.getElementById('landing-student');
     const landingTeacher = document.getElementById('landing-teacher');
@@ -672,12 +696,9 @@
         return;
       }
 
-      // Built-in students (only if no extra students have been defined)
       if (!extraStudents.length && studentPages[code]) {
         studentPages[code].classList.remove('hidden');
-
         teacherSection.classList.add('hidden');
-
         roleCard.classList.add('hidden');
         logoutBtn.classList.remove('hidden');
 
@@ -703,7 +724,6 @@
       logoutBtn.classList.remove('hidden');
     });
 
-    // Logout button
     if (logoutBtn) {
       logoutBtn.addEventListener('click', () => {
         showLandingAndHideAll();
@@ -720,7 +740,7 @@
     // --- Dynamic students (teacher side) ---
     const newStudentNameInput = document.getElementById('new-student-name');
     const newStudentEmailInput = document.getElementById('new-student-email');
-       const newStudentCodeInput = document.getElementById('new-student-code');
+    const newStudentCodeInput = document.getElementById('new-student-code');
     const addStudentBtn = document.getElementById('add-student-btn');
     const newStudentError = document.getElementById('new-student-error');
     const newStudentSuccess = document.getElementById('new-student-success');
